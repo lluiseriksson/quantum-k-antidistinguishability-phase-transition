@@ -1,0 +1,135 @@
+{
+  "all_verified": true,
+  "checks": {
+    "C01_equiangular_exact_law": {
+      "info": {
+        "pairs_verified_3_to_9": 35,
+        "primal_rank1_JSc_and_dual_Schur": true
+      },
+      "pass": true
+    },
+    "C02_cauchy_binet_hypersimplex_exact": {
+      "info": {
+        "cauchy_binet_basis_free_k1_k2": true,
+        "tight_frames_exact": [
+          "k=1:sum=2*I_2",
+          "k=2:sum=4*I_3",
+          "k=3:sum=8*I_4"
+        ]
+      },
+      "pass": true
+    },
+    "C03_three_line_purity_proof_k1": {
+      "info": {
+        "exact_S4_identities_verified": 4
+      },
+      "pass": true
+    },
+    "C04_exact_k_equals_n_minus_2": {
+      "info": {
+        "exact_k_n_minus_2_verified": [
+          "n=3:c=1/2",
+          "n=4:c=1/3",
+          "n=5:c=1/4",
+          "n=6:c=1/5",
+          "n=7:c=1/6",
+          "n=8:c=1/7"
+        ]
+      },
+      "pass": true
+    },
+    "C05_orthogonal_addition_monotonicity": {
+      "info": {
+        "monotonicity_triples_verified": 110
+      },
+      "pass": true
+    },
+    "C06_woodbury_cross_polytope_ldlt": {
+      "info": {
+        "D4_k2_beats_5_7": true,
+        "cross_polytope_k_tuples_ldlt_verified": 49
+      },
+      "pass": true
+    },
+    "C07_icosahedron_etf6_3_z_sqrt5": {
+      "info": {
+        "C6_sq_eq_5I": true,
+        "full_spark_3x3_minors_nonzero": 20
+      },
+      "pass": true
+    },
+    "C08_complex_paley_etf12_6_z_sqrt11_i": {
+      "info": {
+        "beats_eq_5_11": true,
+        "full_spark_6x6_minors_nonzero": 924,
+        "iC12_sq_eq_11I": true
+      },
+      "pass": true
+    },
+    "C09_real_paley_etf14_7_z_sqrt13": {
+      "info": {
+        "C14_sq_eq_13I": true,
+        "beats_eq_6_13": true,
+        "full_spark_7x7_minors_nonzero": 3432
+      },
+      "pass": true
+    },
+    "C10_hesse_sic_and_infinite_sep": {
+      "info": {
+        "hesse_sic_36_pairs_exact_1_4": true,
+        "sic_beats_eq_k_3_to_50": true
+      },
+      "pass": true
+    },
+    "C11_circulant_shattering_5_2_and_6_2": {
+      "info": {
+        "Z5_5_2_limit": "1/sqrt(5) < 1/2",
+        "Z5_certified_ov_sq_lt": "50001/250000",
+        "Z6_6_2_limit": "1/2 < 3/5",
+        "Z6_certified_ov_sq": "63001/250000"
+      },
+      "pass": true
+    },
+    "C12_beta_tube_law_and_critical_curve": {
+      "info": {
+        "gamma1_sqrt_1_minus_inv_e_in": "(0.7950, 0.7952)",
+        "n1024_k11_beta_bound_1_over_sqrt2_beats_1012_1023": true
+      },
+      "pass": true
+    },
+    "C13_universal_linear_lower_bound": {
+      "info": {
+        "pairs_verified_3_to_25": 299
+      },
+      "pass": true
+    },
+    "C14_supercritical_collapse_rates": {
+      "info": {
+        "binomial_collapse_t_1_to_20": true,
+        "n1024_k161_c_lt_0_243_vs_0_842": true
+      },
+      "pass": true
+    },
+    "C15_hypersimplex_identity_and_boundary": {
+      "info": {
+        "boundary_m1_k2_d4_exact_limit_1": true,
+        "euler_identities_verified": 12
+      },
+      "pass": true
+    },
+    "C16_ast_purity_audit": {
+      "info": {
+        "ast_clean": true,
+        "violations": []
+      },
+      "pass": true
+    }
+  },
+  "files_sha256": {
+    "lean/QuantumKAntidistinguishability.lean": "dd61aa0acf52d44b2983641a0cdf33b049a8b857584bb389319f2490845cacc2",
+    "paper/main.tex": "26766371077215abb1e2ad2e5da8d92fefc104bd6318b7f363f9e3448761c2cf",
+    "scripts/generate_figures.py": "56b7a8467e85442ab5b12b703db5d0910c1e58cbc26c6fb752057aa66d483f8d",
+    "tests/test_adversarial.py": "0f0b9b24385c98a9c6ecb9beb6ac7d3b807d32cca16205ddd40d2ad15c0ab031",
+    "verify_k_antidistinguishability.py": "9f73104aaf533673ce0cf2967f74ebf4017898a92112c4da42be666537e96253"
+  }
+}

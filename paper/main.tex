@@ -1,0 +1,488 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Exact Quantum k-Antidistinguishability: Cauchy-Binet Hypersimplex Criterion, Full-Spark Grassmannian Collapse, and the Complete (n, k) Phase Transition},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{openproblem}{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\copt}{c_{\mathrm{opt}}}
+
+\title{\textbf{Exact Quantum $k$-Antidistinguishability ($k$-State Exclusion):\\ Cauchy--Binet Hypersimplex Criterion, Full-Spark Grassmannian\\ Collapse, and the Complete $(n, k)$ Phase Transition}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\footnotesize Repository: \url{https://github.com/lluiseriksson/quantum-k-antidistinguishability-phase-transition}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A collection of $n$ pure quantum states $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ is \emph{$k$-antidistinguishable} ($1 \le k \le n - 1$) if there exists a POVM $\{M_S\}_{S \in \binom{[n]}{k}}$ such that $\bra{\psi_i}M_S\ket{\psi_i} = 0$ for every $i \in S$, conclusively ruling out $k$ states simultaneously. The optimal threshold $\copt^{\F}(n, k)$ ($\F \in \{\R, \C\}$)---the supremum of $c \ge 0$ guaranteeing $k$-antidistinguishability whenever $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le c$ across all Hilbert-space dimensions---interpolates between classical antidistinguishability ($k = 1$, where $1 - \copt(n, 1) = \Theta(1/\ln n)$) and perfect distinguishability ($k = n - 1$, where $\copt(n, n-1) = 0$). We develop a self-contained spectral, combinatorial, and asymptotic theory across the entire $(n, k)$ plane via four main theorems. First, we establish a triple equivalence between $k$-antidistinguishability, Gram-support decomposition $G = \sum_{|S|=k} X_S$ ($X_S \succeq 0$ supported on $S^c \times S^c$), and a scale-free orthogonal-complement dual $\Pi_{W_S} Z \Pi_{W_S} \preceq 0$ ($\Tr(Z) > 0$, $\rank(Z_+) \le k$), and prove the \emph{Cauchy--Binet Hypersimplex Spectral Theorem}: whenever the average ensemble state $\rho = \frac{1}{n}\sum_{i=1}^n \ketbra{\psi_i}{\psi_i}$ satisfies $\lambda_{\max}(\rho) \le \frac{1}{k+1}$ (equivalently $\lambda_{\max}(G) \le \frac{n}{k+1}$), the ensemble is unconditionally $k$-antidistinguishable via an explicit exterior-power POVM on $\bigwedge^k \C^d$ scaled by the unique minimizer of the strictly coercive hypersimplex potential $\Phi(y) = \ln e_{k+1}(e^y) - (k+1)\sum_j \mu_j y_j$ (including the exact boundary $\lambda_{\max}(\rho) = \frac{1}{k+1}$). Immediately, every tight frame in $\C^d$ with $d \ge k + 1$ is $k$-antidistinguishable, $\copt(n, k) \ge \frac{n-k-1}{(k+1)(n-1)}$ universally, and at $k = 1$ a 3-line fourth-moment identity proves $\Tr(\rho^2) \le \frac{1}{2} \implies 1$-antidistinguishable. Second, we prove the exact closed-form threshold $\copt^{\R}(n, n-2) = \copt^{\C}(n, n-2) = \frac{1}{n-1}$ for all $n \ge 3$, classify the real equiangular cone identically as $c \le \frac{n-k-1}{n-1}$, prove orthogonal-addition monotonicity $\copt^{\F}(n, k) \le \copt^{\F}(n - k + r, r)$, derive exact Woodbury cross-polytope lifts ($a^2 = \frac{D}{D+k}$), and shatter the equiangular cone already at $k = 2$ via explicit $\Z_5$ and $\Z_6$ weighted circulants ($\copt^{\C}(5, 2) \le \frac{1}{\sqrt{5}} < \frac{1}{2}$, $\copt^{\C}(6, 2) \le \frac{1}{2} < \frac{3}{5}$). Third, we prove \emph{full-spark Grassmannian frame collapse}: $\copt^{\F}(n, k) \le \mu_{\mathrm{Grass}}^{\F}(n, k)$ for all $n > k \ge 1$, yielding the exact zero-Gamma $\mathrm{Beta}(1, k-1)$ tube bound $\copt(n, k) \le \sqrt{1 - n^{-1/(k-1)}} \le \sqrt{\frac{\ln n}{k-1}}$ and infinite asymptotic separation from the equiangular cone via full-spark Paley ETFs, MUBs, and SIC-POVMs ($\frac{1}{\sqrt{k+1}} \to 0$ vs.\ $1 - \frac{1}{k} \to 1$). Fourth, we map the complete $(n, k)$ phase transition along $k - 1 = \gamma\ln n + O(1)$, where $\copt(n, k)$ detaches strictly below $1$ at $\sqrt{1 - e^{-1/\gamma}}$ ($\approx 0.7951$ at $\gamma = 1$) before collapsing to $0$ for $k \gg \ln n$. All core algebraic, list-induction, and pure-integer ring certificates (including full-spark verification of all $924$ minors of complex Paley $\mathrm{ETF}(12,6)$ and all $3{,}432$ minors of real Paley $\mathrm{ETF}(14,7)$) are verified in 30 constructive zero-import Lean~4.36.0 theorems (\texttt{0 sorry}, \texttt{0 Classical.choice}), 16 AST-pure exact-$\Q$ checks (\texttt{C01--C16}), and 78 adversarial \texttt{pytest} cases.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Quantum state exclusion---certifying with zero error that an unknown prepared state was \emph{not} drawn from a forbidden subset of candidates---underlies the Pusey--Barrett--Rudolph (PBR) theorem \cite{PBR12}, quantum state compatibility \cite{CFS02}, and quantum communication complexity \cite{BJOP14,Heinosaari2018,Johnston2025}. Whereas single-state exclusion ($k = 1$, \emph{antidistinguishability}) has recently seen a complete asymptotic resolution establishing $1 - \copt(n, 1) = \Theta(1/\ln n)$ \cite{Eriksson2026JRS,Eriksson2026Asymp,Eriksson2026Complex}, the general problem of \emph{$k$-antidistinguishability} (simultaneous conclusive exclusion of $k$ states out of $n$, for $1 \le k \le n - 1$) interpolates continuously between single-state exclusion ($k = 1$) and full quantum state discrimination ($k = n - 1$, where ruling out $n - 1$ states uniquely identifies the remaining state).
+
+\begin{definition}[Quantum $k$-Antidistinguishability and Optimal Thresholds]
+Let $n \ge 2$ and $1 \le k \le n - 1$. A finite ensemble of pure quantum states $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ is \emph{$k$-antidistinguishable} if there exists a positive operator-valued measure (POVM) $\{M_S\}_{S \in \binom{[n]}{k}}$ on $\C^d$ ($M_S \succeq 0$, $\sum_{|S|=k} M_S = I_d$) such that
+\[
+  \bra{\psi_i} M_S \ket{\psi_i} \;=\; 0 \qquad \forall\, S \in \binom{[n]}{k},\;\forall\, i \in S.
+\]
+For $\F \in \{\R, \C\}$, define the dimension-free optimal overlap threshold
+\begin{align*}
+  \copt^{\F}(n, k) := \sup\Bigl\{c \ge 0 :\; &\forall\,d \ge 1,\;\forall\,\text{unit vectors }\{\ket{\psi_i}\}_{i=1}^n \subset \F^d,\\
+  &\max_{1 \le i < j \le n} |\braket{\psi_i}{\psi_j}| \le c \implies \{\ket{\psi_i}\}_{i=1}^n \text{ is } k\text{-antidistinguishable in }\C^d\Bigr\},
+\end{align*}
+and write $\copt(n, k) := \copt^{\C}(n, k)$.
+\end{definition}
+
+Note that for real ensembles $\{\ket{\psi_i}\} \subset \R^d$, complex and real symmetric $k$-antidistinguishability coincide via $M_S \mapsto \frac{1}{2}(M_S + M_S^\top)$, and for $d = 1$ any two unit vectors have $|\braket{\psi_1}{\psi_2}| = 1$, so the implication is vacuous for $c < 1$ and never forces $\copt^{\F}(n, k)$ to vanish. At $k = n - 1$, $k$-antidistinguishability is equivalent to mutual orthogonality ($\copt^{\F}(n, n-1) = 0$).
+
+We establish a self-contained four-theorem framework resolving the spectral, exact combinatorial, Grassmannian, and asymptotic phase-transition structure of $\copt^{\F}(n, k)$.
+
+\begin{theorem}[Triple Exact Characterization and the Cauchy--Binet Hypersimplex Spectral Theorem]\label{thm:cauchy-binet}
+Let $n \ge 2$, $1 \le k \le n - 1$, and let $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ be unit vectors with Gram matrix $G_{ij} = \braket{\psi_i}{\psi_j}$ and average state $\rho := \frac{1}{n}\sum_{i=1}^n \ketbra{\psi_i}{\psi_i}$. For each $S \in \binom{[n]}{k}$, denote by $W_S := (\operatorname{span}\{\ket{\psi_i} : i \in S\})^\perp \subset \C^d$ the orthogonal complement and by $\Pi_{W_S}$ its orthogonal projector.
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact Triple Equivalence:} The following three statements are equivalent:
+  \begin{enumerate}[label=(\roman*),leftmargin=1.5em]
+    \item $\{\ket{\psi_i}\}_{i=1}^n$ is $k$-antidistinguishable;
+    \item $G = \sum_{|S|=k} X_S$ for positive semidefinite matrices $X_S \in \C^{n\times n}$ with $\supp(X_S) \subseteq S^c \times S^c$;
+    \item There is no Hermitian operator $Z$ on $\C^d$ with $\Tr(Z) > 0$ and $\Pi_{W_S} Z \Pi_{W_S} \preceq 0$ for all $S \in \binom{[n]}{k}$.
+  \end{enumerate}
+  Moreover, any dual witness $Z$ in (iii) has at most $k$ strictly positive eigenvalues.
+  \item \textbf{Cauchy--Binet Hypersimplex Spectral Criterion:} If
+  \begin{equation}\label{eq:lambda-max}
+    \lambda_{\max}(\rho) \;\le\; \frac{1}{k + 1} \qquad \Bigl(\Longleftrightarrow\; \lambda_{\max}(G) \;\le\; \frac{n}{k + 1}\Bigr),
+  \end{equation}
+  then $\{\ket{\psi_i}\}_{i=1}^n$ is $k$-antidistinguishable. On the interior $\lambda_{\max}(\rho) < \frac{1}{k+1}$ (restricted to $\operatorname{im}(\rho)$ of dimension $d' \ge k + 2$), an explicit POVM is given by the exterior-power Cauchy--Binet operators
+  \begin{equation}\label{eq:cb-povm}
+    M_S(B) \;=\; \det(V_S^\dagger B V_S)\, B^{1/2}\bigl(I_{d'} - \Pi_{B^{1/2} S}\bigr) B^{1/2} \;\succeq\; 0,
+  \end{equation}
+  where $V_S = [\ket{\psi_i}]_{i\in S}$ and $B = \diag(b_1, \dots, b_{d'}) \succ 0$ in the eigenbasis of $\rho = \diag(\mu_1, \dots, \mu_{d'})$ is determined by the unique global minimizer $y^* \in \R^{d'}$ ($\sum_j y_j^* = 0$) of the strictly coercive convex hypersimplex potential $\Phi(y) = \ln e_{k+1}(e^{y_1}, \dots, e^{y_{d'}}) - (k+1)\sum_{j=1}^{d'} \mu_j y_j$. The boundary $\lambda_{\max}(\rho) = \frac{1}{k+1}$ follows explicitly via $B = I_{k+1}$ ($d' = k+1$) and an exact scaling limit $R \to \infty$ inside the closed cone $\mathcal{K}_k$ ($d' \ge k + 2$).
+  \item \textbf{Immediate Corollaries:}
+  \begin{enumerate}[label=(\roman*),leftmargin=1.5em]
+    \item \emph{Tight-Frame Universality:} Every tight frame of $n$ unit vectors in $\C^d$ with $d \ge k + 1$ ($\rho = \frac{1}{d}I_d$) is $k$-antidistinguishable.
+    \item \emph{Universal Linear Lower Bound:} For all $n \ge 3$ and $1 \le k \le n - 1$,
+    \begin{equation}\label{eq:linear-lower}
+      \copt^{\R}(n, k) \;\ge\; \copt^{\C}(n, k) \;\ge\; \frac{n - k - 1}{(k + 1)(n - 1)}.
+    \end{equation}
+    \item \emph{Three-Line Fourth-Moment Purity Proof ($k = 1$):} For $k = 1$, $\Tr(\rho^2) \le \frac{1}{2}$ (equivalently $\Tr(G^2) \le \frac{n^2}{2}$) implies $1$-antidistinguishability via the elementary fourth-moment identity $S_4 \ge S_2^2 - \frac{1}{2}(S_1^2 - S_2)^2$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig1_k_phase_diagram.png}
+  \caption{The $(n, k)$ phase transition for quantum $k$-antidistinguishability (Theorems~\ref{thm:cauchy-binet}, \ref{thm:grassmann}, and~\ref{thm:phase}). \textbf{(a)} Slice at $n = 1024$ across $k \in [2, 1022]$ showing the exact $\mathrm{Beta}(1, k-1)$ Grassmannian collapse $\sqrt{1 - n^{-1/(k-1)}}$ shattering the equiangular cone $\frac{n-k-1}{n-1}$, together with the Cauchy--Binet floor $\frac{n-k-1}{(k+1)(n-1)}$. \textbf{(b)} Critical curve along $k - 1 = \gamma\ln n$, detaching strictly below $1$ at $\sqrt{1 - e^{-1/\gamma}}$ ($\approx 0.7951$ at $\gamma = 1$) and collapsing as $\sqrt{1/\gamma} \to 0$.}
+  \label{fig:phase-diagram}
+\end{figure}
+
+\begin{theorem}[Exact Closed-Form Laws, Monotonicity, and $k = 2$ Equiangular Shattering]\label{thm:exact-laws}
+For all integers $n \ge 3$ and $1 \le k \le n - 1$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact Closed Form at $k = n - 2$:} For every $n \ge 3$,
+  \begin{equation}\label{eq:k-n-minus-2}
+    \copt^{\R}(n,\, n - 2) \;=\; \copt^{\C}(n,\, n - 2) \;=\; \frac{1}{n - 1}.
+  \end{equation}
+  \item \textbf{Exact Real Equiangular Cone Classification:} The real equiangular ensemble $\{\ket{\psi_i}\}_{i=1}^n$ with $\braket{\psi_i}{\psi_j} = c \in [0, 1)$ ($i \neq j$) is $k$-antidistinguishable if and only if
+  \begin{equation}\label{eq:equiangular}
+    c \;\le\; c_{\mathrm{eq}}(n, k) \;:=\; \frac{n - k - 1}{n - 1} \;=\; 1 - \frac{k}{n - 1}.
+  \end{equation}
+  \item \textbf{Orthogonal-Addition Monotonicity:} For all $n > k \ge r \ge 1$ and $\F \in \{\R, \C\}$,
+  \begin{equation}\label{eq:monotonicity}
+    \copt^{\F}(n, k) \;\le\; \copt^{\F}(n - k + r,\, r).
+  \end{equation}
+  \item \textbf{Woodbury Cross-Polytopes and Exact $k = 2$ Circulant Shattering:} Lifting the $2D$-vertex cross-polytope $\{\pm e_1, \dots, \pm e_D\} \subset \R^D$ into $\R^{D+1}$ yields $\copt^{\R}(2D, k) \le \frac{D}{D + k}$ for all $1 \le k \le D$ (strictly beating $c_{\mathrm{eq}}(2D, 2) = \frac{2D-3}{2D-1}$ for every $D \ge 4$). Furthermore, explicit weighted $\Z_5$ and $\Z_6$ circulants in $\C^3$ shatter the equiangular cone already at $n = 5, 6$ for $k = 2$:
+  \begin{equation}\label{eq:circulant-k2}
+    \copt^{\C}(5, 2) \;\le\; \frac{1}{\sqrt{5}} \;\approx\; 0.447214 \;<\; \frac{1}{2},
+    \qquad
+    \copt^{\C}(6, 2) \;\le\; \frac{1}{2} \;<\; \frac{3}{5}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Full-Spark Grassmannian Collapse and Exact $\mathrm{Beta}(1, k-1)$ Tube Bound]\label{thm:grassmann}
+Let $n > k \ge 1$ and $\F \in \{\R, \C\}$, and define the Grassmannian frame coherence
+\[
+  \mu_{\mathrm{Grass}}^{\F}(n, k) \;:=\; \inf_{\{\ket{v_i}\}_{i=1}^n \subset \F^k,\;\|\ket{v_i}\|_2 = 1} \;\max_{1 \le i < j \le n} |\braket{v_i}{v_j}|.
+\]
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Universal Full-Spark Collapse:} Every full-spark frame of $n$ unit vectors in $\F^k$ (every $k$-subset linearly independent) satisfies $W_S = \{0\}$ for all $S \in \binom{[n]}{k}$, hence is never $k$-antidistinguishable (certified by $Z = I_k$). By Zariski density of full-spark frames in $(\F^k)^n$,
+  \begin{equation}\label{eq:grass-collapse}
+    \copt^{\F}(n, k) \;\le\; \mu_{\mathrm{Grass}}^{\F}(n, k).
+  \end{equation}
+  \item \textbf{Exact Zero-Gamma $\mathrm{Beta}(1, k-1)$ Projective Tube Bound:} For all $n > k \ge 2$,
+  \begin{equation}\label{eq:beta-tube}
+    \copt^{\C}(n, k) \;\le\; \sqrt{1 - n^{-\frac{1}{k - 1}}} \;\le\; \sqrt{\frac{\ln n}{k - 1}},
+    \qquad
+    \copt^{\R}(n, k) \;\le\; \sqrt{1 - n^{-\frac{2}{k - 1}}}.
+  \end{equation}
+  \item \textbf{Machine-Certified Full-Spark ETFs and Infinite Separation:} Explicitly certifying all principal $k\times k$ minors in pure algebraic integer rings yields Table~\ref{tab:grassmann-collapses}, including complex Paley $\mathrm{ETF}(12, 6)$ ($\copt^{\C}(12, 6) \le \frac{1}{\sqrt{11}} < \frac{5}{11}$), real Paley $\mathrm{ETF}(14, 7)$ ($\copt^{\R}(14, 7) \le \frac{1}{\sqrt{13}} < \frac{6}{13}$, $1.66\times$ sharper than $c_{\mathrm{eq}}$), and Hesse $\mathrm{SIC}(9, 3)$ ($\copt^{\C}(9, 3) \le \frac{1}{2} < \frac{5}{8}$). Across MUB families ($n = k(k+1)$, prime powers $k$) and SIC-POVM families ($n = k^2$), $\copt^{\C}(k(k+1), k) \le \frac{1}{\sqrt{k}} \to 0$ and $\copt^{\C}(k^2, k) \le \frac{1}{\sqrt{k+1}} \to 0$, whereas $c_{\mathrm{eq}} \to 1$: an \emph{infinite} asymptotic separation.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig2_grassmannian_vs_equiangular.png}
+  \caption{Explicit collapse of the equiangular cone (Theorems~\ref{thm:exact-laws} and~\ref{thm:grassmann}). \textbf{(a)} Infinite asymptotic separation: full-spark Paley ETFs ($n = 2k$), MUBs ($n = k(k+1)$), and SIC-POVMs ($n = k^2$) drive $\copt(n, k) \to 0$ as $O(1/\sqrt{k})$ while equiangular cones tend to $1/2$ or $1$. \textbf{(b)} Exact $k = 2$ landscape ($n = 4..14$): exact $\copt(4,2) = 1/3$, $\Z_5$ ($1/\sqrt{5}$) and $\Z_6$ ($1/2$) circulant shatterings, and Woodbury cross-polytopes ($n = 8, 12$).}
+  \label{fig:grassmann}
+\end{figure}
+
+\begin{theorem}[Complete $(n, k)$ Phase Diagram and Critical Collapse Along $k - 1 = \gamma\ln n$]\label{thm:phase}
+Combining Theorems~\ref{thm:cauchy-binet}--\ref{thm:grassmann} with the $k = 1$ complex spherical-code lifting bound \cite{Eriksson2026Complex} partitions the $(n, k)$ plane as $n \to \infty$ into three regimes:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Subcritical Regime ($k \ge 1$ fixed):}
+  \[
+    \frac{1}{k + 1} \;\le\; \liminf_{n\to\infty} \copt(n, k) \;\le\; \limsup_{n\to\infty} \copt(n, k) \;\le\; 1 - \frac{0.206833}{\ln n}\bigl(1 - o(1)\bigr),
+  \]
+  with $\lim_{n\to\infty}\copt(n, 1) = 1$.
+  \item \textbf{Critical Phase-Transition Curve ($k = k(n)$ with $k(n) - 1 = \gamma\ln n + O(1)$, $\gamma > 0$ fixed):}
+  \begin{equation}\label{eq:crit-gamma}
+    \limsup_{n\to\infty}\,\copt\bigl(n, k(n)\bigr) \;\le\; \sqrt{1 - e^{-1/\gamma}} \;<\; 1,
+  \end{equation}
+  detaching strictly below $1$ across the entire logarithmic threshold (with $\sqrt{1 - e^{-1}} \approx 0.79506$ at $\gamma = 1$).
+  \item \textbf{Supercritical Collapse Regime ($k(n)/\ln n \to \infty$):}
+  \[
+    \frac{n - k(n) - 1}{(k(n) + 1)(n - 1)} \;\le\; \copt\bigl(n, k(n)\bigr) \;\le\; \sqrt{\frac{\ln n}{k(n) - 1}} \;\longrightarrow\; 0,
+  \]
+  with elementary logarithm-free power-of-two collapse $\copt(2^m, 1 + m t) \le \frac{1}{\sqrt{t + 1}}$ for all $m, t \ge 1$.
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:cauchy-binet}}{1}: Triple Equivalence and the Cauchy--Binet Hypersimplex Spectral Theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cauchy-binet}(a)]
+Write $V = [\ket{\psi_1}, \dots, \ket{\psi_n}] \in \C^{d\times n}$, so $G = V^\dagger V \succeq 0$.
+
+\emph{(i) $\iff$ (ii).} If $\{M_S\}_{|S|=k}$ is a $k$-antidistinguishability POVM on $\C^d$, set $X_S := V^\dagger M_S V \succeq 0$. For every $i \in S$, $(X_S)_{ii} = \bra{\psi_i} M_S \ket{\psi_i} = 0$; since $X_S \succeq 0$, the entire $i$-th row and column of $X_S$ vanish, so $\supp(X_S) \subseteq S^c \times S^c$. Moreover $\sum_{|S|=k} X_S = V^\dagger(\sum_{|S|=k} M_S) V = V^\dagger I_d V = G$. Conversely, suppose $G = \sum_{|S|=k} X_S$ with $X_S \succeq 0$ and $\supp(X_S) \subseteq S^c \times S^c$. Since $0 \preceq X_S \preceq G$, $\ker(G) \subseteq \ker(X_S)$. Letting $V^+$ denote the Moore--Penrose pseudoinverse of $V$ (so $V V^+ = \Pi_{\operatorname{im}(V)}$ and $V^+ V = \Pi_{\ker(G)^\perp}$), define
+\[
+  M_S \;:=\; (V^+)^\dagger X_S V^+ \;+\; \binom{n}{k}^{-1} \Pi_{\operatorname{im}(V)^\perp} \;\succeq\; 0.
+\]
+Then $\sum_{|S|=k} M_S = (V^+)^\dagger G V^+ + \Pi_{\operatorname{im}(V)^\perp} = \Pi_{\operatorname{im}(V)} + \Pi_{\operatorname{im}(V)^\perp} = I_d$, and for every $i \in S$, $\bra{\psi_i} M_S \ket{\psi_i} = (V^\dagger(V^+)^\dagger X_S V^+ V)_{ii} = (X_S)_{ii} = 0$.
+
+\emph{(i) $\iff$ (iii).} A PSD operator $M_S \succeq 0$ satisfies $\bra{\psi_i} M_S \ket{\psi_i} = 0$ for all $i \in S$ if and only if $\operatorname{im}(M_S) \subseteq W_S$, i.e., $M_S = \Pi_{W_S} A_S \Pi_{W_S}$ for some $A_S \succeq 0$. Hence $\{\ket{\psi_i}\}$ is $k$-antidistinguishable if and only if $I_d$ belongs to the convex cone
+\[
+  \mathcal{K}_k \;:=\; \sum_{|S|=k} \Pi_{W_S}\,\mathrm{PSD}_d\,\Pi_{W_S} \;\subseteq\; \mathrm{PSD}_d.
+\]
+Because $\mathrm{PSD}_d$ is closed and pointed ($\mathrm{PSD}_d \cap (-\mathrm{PSD}_d) = \{0\}$), the finite Minkowski sum $\mathcal{K}_k$ of closed subcones of $\mathrm{PSD}_d$ is closed (any bounded sequence of sums $\sum_S M_S^{(m)} \to X$ has $0 \le \Tr(M_S^{(m)}) \le \Tr(\sum_T M_T^{(m)}) \to \Tr(X)$, so each component is bounded and admits a convergent subsequence in $\Pi_{W_S}\mathrm{PSD}_d\Pi_{W_S}$). By the Hahn--Banach hyperplane separation theorem in the real Hilbert space of $d\times d$ Hermitian matrices with inner product $\langle A, B\rangle = \Tr(AB)$, $I_d \notin \mathcal{K}_k$ if and only if there exists a Hermitian matrix $Z$ with $\Tr(Z) = \langle Z, I_d\rangle > 0$ and $\langle Z, M_S\rangle \le 0$ for every $M_S \in \Pi_{W_S}\mathrm{PSD}_d\Pi_{W_S}$, which is equivalent to $\Pi_{W_S} Z \Pi_{W_S} \preceq 0$ for all $S \in \binom{[n]}{k}$. Finally, for any $S \in \binom{[n]}{k}$, $\dim(W_S) \ge d - k$; if $Z$ had $k + 1$ strictly positive eigenvalues, the $(k+1)$-dimensional positive eigenspace $V_+$ would intersect $W_S$ nontrivially (since $(k+1) + (d - k) > d$), yielding a nonzero $w \in V_+ \cap W_S$ with $\bra{w}Z\ket{w} > 0$, contradiction. Thus $\rank(Z_+) \le k$.
+\end{proof}
+
+\begin{lemma}[Exterior-Power Cauchy--Binet Summation Identity]\label{lem:cb-identity}
+Let $\{\ket{\psi_i}\}_{i=1}^n \subset \C^{d'}$, let $B \succ 0$ be any positive definite $d'\times d'$ Hermitian matrix, and let $A := B^{1/2}\bigl(\sum_{i=1}^n \ketbra{\psi_i}{\psi_i}\bigr) B^{1/2} \succeq 0$ have eigenvalues $a_1, \dots, a_{d'} \ge 0$ in an orthonormal eigenbasis $\{f_1, \dots, f_{d'}\}$. For each $S = \{i_1, \dots, i_k\} \in \binom{[n]}{k}$, define $M_S(B) \succeq 0$ by \eqref{eq:cb-povm} (understood as $0$ whenever $\det(V_S^\dagger B V_S) = 0$). Then $\bra{\psi_i} M_S(B) \ket{\psi_i} = 0$ for all $i \in S$, and
+\begin{equation}\label{eq:cb-sum}
+  \sum_{|S|=k} M_S(B) \;=\; B^{1/2}\!\left(\sum_{j=1}^{d'} e_k\bigl(a_1, \dots, \widehat{a_j}, \dots, a_{d'}\bigr)\,\ketbra{f_j}{f_j}\right)\!B^{1/2},
+\end{equation}
+where $e_k$ denotes the $k$-th elementary symmetric polynomial (with $e_0 \equiv 1$ and $e_r \equiv 0$ for $r$ exceeding the number of arguments).
+\end{lemma}
+
+\begin{proof}
+For every $S = \{i_1, \dots, i_k\}$, write $\ket{u_i} := B^{1/2}\ket{\psi_i}$. Clearly $(I_{d'} - \Pi_{B^{1/2} S})\ket{u_i} = 0$ for every $i \in S$, so $\bra{\psi_i} M_S(B) \ket{\psi_i} = 0$. For any vector $\ket{x} \in \C^{d'}$, the base-times-squared-height determinant formula in the $(k+1)$-st exterior power $\bigwedge^{k+1}\C^{d'}$ gives
+\[
+  \det(V_S^\dagger B V_S)\,\bra{x}(I_{d'} - \Pi_{B^{1/2} S})\ket{x}
+  \;=\; \bigl\|\ket{x} \wedge \ket{u_{i_1}} \wedge \dots \wedge \ket{u_{i_k}}\bigr\|_2^2
+  \;=\; \det\!\begin{pmatrix} \braket{x}{x} & \bra{x} U_S \\ U_S^\dagger\ket{x} & U_S^\dagger U_S \end{pmatrix},
+\]
+where $U_S := [\ket{u_{i_1}}, \dots, \ket{u_{i_k}}]$ (which also vanishes automatically whenever $\det(U_S^\dagger U_S) = 0$). Write $u_S := \ket{u_{i_1}} \wedge \dots \wedge \ket{u_{i_k}} \in \bigwedge^k\C^{d'}$ and $F_J := f_{j_1} \wedge \dots \wedge f_{j_k}$ for $J = \{j_1 < \dots < j_k\} \in \binom{[d']}{k}$. By the Cauchy--Binet identity on $\bigwedge^k \C^{d'}$ for $U = [\ket{u_1}, \dots, \ket{u_n}]$ (satisfying $U U^\dagger = A = \sum_{j=1}^{d'} a_j \ketbra{f_j}{f_j}$),
+\[
+  \sum_{|S|=k} u_S u_S^\dagger \;=\; \bigwedge^k (U U^\dagger) \;=\; \bigwedge^k A \;=\; \sum_{|J|=k} \Bigl(\prod_{r \in J} a_r\Bigr)\, F_J F_J^\dagger.
+\]
+Applying the linear exterior-multiplication operator $L_x : \bigwedge^k \C^{d'} \to \bigwedge^{k+1} \C^{d'}$, $L_x(\omega) := \ket{x} \wedge \omega$, and using $\|\ket{x} \wedge F_J\|_2^2 = \sum_{j \notin J} |\braket{f_j}{x}|^2$ gives
+\begin{align*}
+  \sum_{|S|=k} \bigl\|\ket{x} \wedge u_S\bigr\|_2^2
+  &\;=\; \Tr\!\left(L_x \Bigl(\sum_{|S|=k} u_S u_S^\dagger\Bigr) L_x^\dagger\right)
+  \;=\; \sum_{|J|=k} \Bigl(\prod_{r \in J} a_r\Bigr) \sum_{j \notin J} |\braket{f_j}{x}|^2 \\
+  &\;=\; \sum_{j=1}^{d'} |\braket{f_j}{x}|^2 \sum_{\substack{J \subset [d']\setminus\{j\} \\ |J| = k}} \prod_{r \in J} a_r
+  \;=\; \sum_{j=1}^{d'} e_k\bigl(a_1, \dots, \widehat{a_j}, \dots, a_{d'}\bigr)\,|\braket{f_j}{x}|^2.
+\end{align*}
+Since this holds for all $\ket{x} \in \C^{d'}$, sandwiching by $B^{1/2}$ establishes \eqref{eq:cb-sum}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cauchy-binet}(b) and (c)]
+Restrict without loss of generality to $\operatorname{im}(\rho) \cong \C^{d'}$ (any orthogonal complement receives $\binom{n}{k}^{-1} \Pi_{\operatorname{im}(\rho)^\perp}$). Let $\rho = \diag(\mu_1, \dots, \mu_{d'})$ in its eigenbasis with $\mu_1 \ge \dots \ge \mu_{d'} > 0$, $\sum_{j=1}^{d'} \mu_j = 1$, and $\mu_1 \le \frac{1}{k+1}$. Note immediately that $1 = \sum_{j=1}^{d'} \mu_j \le d'\mu_1 \le \frac{d'}{k+1}$, so $d' \ge k + 1$.
+
+\emph{Case 1: Strict interior ($\mu_1 < \frac{1}{k+1}$, hence $d' \ge k + 2$).} Seek $B = \diag(b_1, \dots, b_{d'}) \succ 0$ in the eigenbasis of $\rho$. Here $A = n\, B^{1/2} \rho B^{1/2} = \diag(a_1, \dots, a_{d'})$ with $a_j := n \mu_j b_j > 0$ (rescaling $B$ by $n^{-1}$ absorbs $n$ into the normalization constant, so write $a_j = \mu_j b_j$). By Lemma~\ref{lem:cb-identity}, $\sum_{|S|=k} M_S(B) = I_{d'}$ if and only if $b_j e_k(a_{\setminus j}) = 1$ for all $j = 1, \dots, d'$, i.e.,
+\begin{equation}\label{eq:hypersimplex-eq}
+  a_j\, e_k\bigl(a_1, \dots, \widehat{a_j}, \dots, a_{d'}\bigr) \;=\; \mu_j \qquad (\forall\, j = 1, \dots, d').
+\end{equation}
+Consider the smooth convex potential on the hyperplane $H_0 := \{y \in \R^{d'} : \sum_{j=1}^{d'} y_j = 0\}$:
+\[
+  \Phi(y) \;:=\; \ln\!\left(\sum_{|T| = k + 1} \exp\!\Bigl(\sum_{j \in T} y_j\Bigr)\right) \;-\; (k + 1)\sum_{j=1}^{d'} \mu_j y_j.
+\]
+For any nonzero direction $v \in H_0$, its recession slope is
+\[
+  \lim_{t \to +\infty} \frac{\Phi(t v)}{t} \;=\; \max_{|T| = k + 1} \sum_{j \in T} v_j \;-\; (k + 1)\sum_{j=1}^{d'} \mu_j v_j.
+\]
+The vector $w := (k + 1)\mu \in \R^{d'}$ satisfies $0 < w_j < 1$ for all $j$ and $\sum_{j=1}^{d'} w_j = k + 1$, hence lies in the \emph{relative interior} of the hypersimplex $\Delta_{k+1, d'} := \{z \in [0, 1]^{d'} : \sum_{j=1}^{d'} z_j = k + 1\} = \operatorname{conv}\{\mathbf{1}_T : |T| = k + 1\}$. Therefore $w$ is a strict convex combination of all vertices $\mathbf{1}_T$ ($|T| = k + 1$), and because $v \in H_0 \setminus \{0\}$ is non-constant, $\sum_{j\in T} v_j$ is not constant over $|T| = k + 1$, giving
+\[
+  \max_{|T| = k + 1} \sum_{j \in T} v_j \;>\; \sum_{j=1}^{d'} w_j v_j \;=\; (k + 1)\sum_{j=1}^{d'} \mu_j v_j \qquad (\forall\, v \in H_0 \setminus \{0\}).
+\]
+Hence $\Phi$ is strictly coercive on $H_0$ ($\Phi(y) \to +\infty$ as $\|y\| \to \infty$) and attains a global minimizer $y^* \in H_0$. Since $\Phi(y + c\mathbf{1}) = \Phi(y)$, the unconstrained gradient vanishes at $y^*$: setting $\tilde{a}_j := e^{y_j^*} > 0$,
+\[
+  0 \;=\; \frac{\partial \Phi}{\partial y_j}(y^*) \;=\; \frac{\tilde{a}_j\, e_k(\tilde{a}_{\setminus j})}{e_{k+1}(\tilde{a})} - (k + 1)\mu_j \qquad (\forall\, j = 1, \dots, d').
+\]
+Rescaling $a_j := \bigl((k + 1) e_{k+1}(\tilde{a})\bigr)^{-1/(k+1)} \tilde{a}_j > 0$ solves \eqref{eq:hypersimplex-eq} identically, so $B = \diag(a_j / (n\mu_j))$ normalized by $n^{-k}$ gives $\sum_{|S|=k} M_S(B) = I_{d'}$.
+
+\emph{Case 2: Exact boundary ($\mu_1 = \dots = \mu_m = \frac{1}{k+1} > \mu_{m+1} \ge \dots \ge \mu_{d'} > 0$, $1 \le m \le k + 1$).} If $m = k + 1$, then $d' = k + 1$ and $\rho = \frac{1}{k+1}I_{k+1}$; choosing $B = I_{k+1}$ directly gives $a_j = \frac{n}{k+1}$ for all $j$, so $e_k(a_{\setminus j}) = (\frac{n}{k+1})^k$ is independent of $j$, and normalizing yields $\sum_{|S|=k} M_S(I_{k+1}) = I_{k+1}$. If $1 \le m \le k$, then $\sum_{j > m} \mu_j = 1 - \frac{m}{k+1} = \frac{k + 1 - m}{k + 1}$, so $\tilde{\mu}_j := \frac{k+1}{k+1-m}\mu_j$ satisfies $0 < \tilde{\mu}_j < \frac{1}{k+1-m}$ strictly for all $j \in \{m+1, \dots, d'\}$. By Case~1 applied to $(k' := k - m, d' - m)$ (or trivially $a_j := \mu_j$ when $k - m = 0$, where $e_0 \equiv 1$), there exist $a_{m+1}, \dots, a_{d'} > 0$ solving $a_j e_{k-m}(a_{>m \setminus j}) = \mu_j$ for all $j > m$. Note by the Euler symmetric identity $\sum_{j>m} a_j e_{k-m}(a_{>m\setminus j}) = (k + 1 - m) e_{k-m+1}(a_{>m})$ that
+\[
+  (k + 1)\, e_{k-m+1}(a_{>m}) \;=\; \frac{k + 1}{k + 1 - m} \sum_{j > m} \mu_j \;=\; 1.
+\]
+For $R > 0$, set $a_1(R) = \dots = a_m(R) := R$, $a_j(R) := a_j$ ($j > m$), and $b_j(R) := a_j(R)/\mu_j$. Then $R^{-m} \sum_{|S|=k} M_S(B(R)) \in \mathcal{K}_k$ is diagonal with entries:
+\begin{align*}
+  \frac{b_j(R)\, e_k(a(R)_{\setminus j})}{R^m}
+  &\;=\; (k + 1)\, e_{k-m+1}(a_{>m}) + O(R^{-1}) \;\longrightarrow\; 1 && (1 \le j \le m),\\
+  \frac{b_j(R)\, e_k(a(R)_{\setminus j})}{R^m}
+  &\;=\; \frac{a_j\, e_{k-m}(a_{>m\setminus j})}{\mu_j} + O(R^{-1}) \;\longrightarrow\; 1 && (m < j \le d').
+\end{align*}
+Since $\mathcal{K}_k$ is closed (part~(a)), taking $R \to \infty$ gives $I_{d'} \in \mathcal{K}_k$, completing the proof of~(b).
+
+\emph{Proof of~(c).} (i) A tight frame in $\C^d$ ($d \ge k + 1$) has $\rho = \frac{1}{d}I_d$, so $\lambda_{\max}(\rho) = \frac{1}{d} \le \frac{1}{k+1}$. (ii) By Gershgorin's circle theorem, $\lambda_{\max}(G) \le 1 + (n - 1)c \le \frac{n}{k+1}$ whenever $c \le \frac{n-k-1}{(k+1)(n-1)}$, yielding \eqref{eq:linear-lower}. (iii) For $k = 1$, suppose $\{\ket{\psi_i}\}_{i=1}^n$ is \emph{not} $1$-antidistinguishable. By part~(a), there exists a Hermitian dual witness $Z = \diag(1, -t_1, \dots, -t_{d-1})$ with $t_j \ge 0$, $\sum_{j=1}^{d-1} t_j < 1$, and $\Pi_{\psi_i^\perp} Z \Pi_{\psi_i^\perp} \preceq 0$ for all $i$. By the standard rank-$1$ Schur normal form \cite{Eriksson2026Asymp}, each state $\ket{\psi_i} = a_i\ket{e_0} + \sum_{j=1}^{d-1} v_{i,j}\ket{e_j}$ satisfies $v_{i,j} = 0$ whenever $t_j = 0$ and $\sum_{j : t_j > 0} |v_{i,j}|^2 / t_j \le a_i^2$. Averaging over $i = 1, \dots, n$ with $p_0 := \bra{e_0}\rho\ket{e_0}$ and $p_j := \bra{e_j}\rho\ket{e_j}$ ($p_0 + \sum_{j=1}^{d-1} p_j = 1$) gives $\sum_{j:t_j > 0} p_j/t_j \le p_0$. Writing $x_j := \sqrt{p_j} \ge 0$ ($S_1 := \sum_j x_j$, $S_2 := \sum_j x_j^2 = 1 - p_0$, $S_4 := \sum_j x_j^4$), Cauchy--Schwarz with $\sum_j t_j < 1$ yields $S_1^2 \le (\sum t_j)(\sum p_j/t_j) < p_0$. If $p_0 \ge \frac{1}{\sqrt{2}}$, then $\Tr(\rho^2) \ge p_0^2 \ge \frac{1}{2}$ (strict unless $S_2 = 0$, impossible since $p_0 = 1 \implies \Tr(\rho^2) = 1 > \frac{1}{2}$). Otherwise $S_2 \le S_1^2 < p_0$ (so $p_0 > \frac{1}{2}$ and $0 \le 2\sum_{i<j} x_i x_j = S_1^2 - S_2 < p_0 - S_2 = 2p_0 - 1$), whence the 3-line fourth-moment identity
+\begin{align*}
+  S_4 &\;=\; S_2^2 - 2\sum_{i < j} x_i^2 x_j^2
+  \;\ge\; S_2^2 - 2\left(\sum_{i < j} x_i x_j\right)^2
+  \;=\; S_2^2 - \frac{(S_1^2 - S_2)^2}{2} \\
+  &\;>\; (1 - p_0)^2 - \frac{(2p_0 - 1)^2}{2}
+  \;=\; \frac{1}{2} - p_0^2
+\end{align*}
+yields $\Tr(\rho^2) \ge p_0^2 + S_4 > \frac{1}{2}$ unconditionally (formalized for arbitrary lists in Lean Theorem~12).
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:exact-laws}}{2}: Exact Closed-Form Laws and \texorpdfstring{$k = 2$}{k = 2} Equiangular Shattering}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig3_hypersimplex_and_exact_k_n_minus_2.png}
+  \caption{Exact thresholds and the sharp dimensional cliff (Theorems~\ref{thm:cauchy-binet}--\ref{thm:grassmann}). \textbf{(a)} Complete $n = 14$ slice across $k = 1..13$, showing exact $\copt(14, 12) = \frac{1}{13}$, $\copt(14, 13) = 0$, and full-spark Paley $\mathrm{ETF}(14, 7)$ at $\frac{1}{\sqrt{13}} \approx 0.2774$ ($1.66\times$ below the equiangular cone). \textbf{(b)} Sharp dimensional cliff between $d = k$ (full-spark tight frames, never $k$-antidistinguishable) and $d = k + 1$ (tight frames, always $k$-antidistinguishable via Theorem~\ref{thm:cauchy-binet}(b)).}
+  \label{fig:exact-cliff}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact-laws}]
+\textbf{(b) Exact real equiangular cone.} Let $G = (1 - c) I_n + c J_n$ with $c \in [0, 1)$, realized as $\ket{\psi_i} = a\ket{0} + b\ket{e_i} \in \R^n$ where $\{e_i\}_{i=1}^n$ are the regular simplex vertices in $\R^{n-1}$ ($\braket{e_i}{e_j} = -\frac{1}{n-1}$), $a^2 = \frac{1+(n-1)c}{n}$, and $b^2 = \frac{(n-1)(1-c)}{n}$.
+
+\emph{Sufficiency ($c \le \frac{n-k-1}{n-1}$).} For each $S \in \binom{[n]}{k}$ (with $m := |S^c| = n - k$), the all-ones matrix $J_{S^c}$ supported on $S^c \times S^c$ is rank-$1$ PSD, and summing over all $\binom{n}{k}$ subsets yields
+\[
+  \frac{1}{\binom{n-1}{k}} \sum_{|S|=k} J_{S^c} \;=\; I_n + \frac{\binom{n-2}{k}}{\binom{n-1}{k}}\bigl(J_n - I_n\bigr) \;=\; I_n + \frac{n - k - 1}{n - 1}\bigl(J_n - I_n\bigr) \;=\; G\bigl(c_{\mathrm{eq}}(n, k)\bigr).
+\]
+Hence at $c = c_{\mathrm{eq}}(n, k)$, $X_S := \binom{n-1}{k}^{-1} J_{S^c} \succeq 0$ certifies $k$-antidistinguishability via Theorem~\ref{thm:cauchy-binet}(a)(ii). For any $0 \le c < c_{\mathrm{eq}}(n, k)$, writing $G(c) = \frac{c}{c_{\mathrm{eq}}} G(c_{\mathrm{eq}}) + \bigl(1 - \frac{c}{c_{\mathrm{eq}}}\bigr) I_n$ and adding $\bigl(1 - \frac{c}{c_{\mathrm{eq}}}\bigr)\binom{n-1}{k}^{-1} I_{S^c} \succeq 0$ to each $X_S$ gives an explicit Gram decomposition.
+
+\emph{Necessity ($c > \frac{n-k-1}{n-1}$).} By $S_n$ symmetry, test $Z = \diag(\lambda, -t, \dots, -t)$ on $\R^n$ with $t > 0$ and $\Tr(Z) = \lambda - (n - 1)t > 0$. For any $S \in \binom{[n]}{k}$, the vector $w_S := \sum_{i\in S} e_i$ has $\|w_S\|_2^2 = k - \frac{k(k-1)}{n-1} = \frac{k(n-k)}{n-1}$, and for each $i \in S$, $\braket{e_i}{w_S} = \frac{n-k}{n-1}$. Thus on $\operatorname{span}\{\ket{0}, \hat{w}_S\}$ (while orthogonal directions in $\R^{n-1}$ have nonnegative entries $\ge t > 0$), the $2\times 2$ block of $P_S - Z = \sum_{i\in S}\ketbra{\psi_i}{\psi_i} - Z$ is
+\[
+  \begin{pmatrix} k a^2 - \lambda & a b \sqrt{\frac{k(n-k)}{n-1}} \\ a b \sqrt{\frac{k(n-k)}{n-1}} & b^2 \frac{n-k}{n-1} + t \end{pmatrix}.
+\]
+Its determinant is $(k a^2 - \lambda)\bigl(b^2\frac{n-k}{n-1} + t\bigr) - a^2 b^2 \frac{k(n-k)}{n-1} = k a^2 t - \lambda\bigl(b^2\frac{n-k}{n-1} + t\bigr)$, which is strictly positive simultaneously with $\lambda > (n-1)t$ for small $t > 0$ if and only if $k a^2 > (n - k) b^2$. Substituting $a^2$ and $b^2$ gives
+\[
+  k\bigl(1 + (n - 1)c\bigr) > (n - k)(n - 1)(1 - c) \iff n(n - 1)c > n(n - k - 1) \iff c > \frac{n - k - 1}{n - 1}.
+\]
+For any such $c$, $P_S - Z \succ 0$ for all $S$, so $\Pi_{W_S} Z \Pi_{W_S} \preceq \Pi_{W_S} P_S \Pi_{W_S} = 0$ with $\Tr(Z) > 0$, certifying non-$k$-antidistinguishability by Theorem~\ref{thm:cauchy-binet}(a)(iii).
+
+\textbf{(a) Exact closed form at $k = n - 2$.} By part~(b), $\copt^{\C}(n, n-2) \le \copt^{\R}(n, n-2) \le \frac{n - (n-2) - 1}{n - 1} = \frac{1}{n - 1}$. Conversely, let $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ be \emph{any} ensemble with $|G_{ij}| \le \frac{1}{n-1}$ for all $i \neq j$. For each subset $S \in \binom{[n]}{n-2}$, its complement $S^c = \{i, j\}$ is a pair; define $X_S \in \C^{n\times n}$ supported on $\{i, j\} \times \{i, j\}$ by
+\[
+  (X_S)|_{\{i, j\}} \;:=\; \begin{pmatrix} \frac{1}{n - 1} & G_{ij} \\ G_{ji} & \frac{1}{n - 1} \end{pmatrix}.
+\]
+Since $|G_{ij}|^2 \le \frac{1}{(n-1)^2}$, each $X_S \succeq 0$. Each index $i$ lies in $n - 1$ pairs $S^c$ and each distinct pair $\{i, j\}$ occurs once, so $\sum_{|S|=n-2} X_S = G$. By Theorem~\ref{thm:cauchy-binet}(a)(ii), $\{\ket{\psi_i}\}$ is $(n-2)$-antidistinguishable, proving \eqref{eq:k-n-minus-2}.
+
+\textbf{(c) Orthogonal-addition monotonicity.} Let $n_1 := n - k + r$ ($1 \le r \le k$) and let $A = \{\ket{\psi_1}, \dots, \ket{\psi_{n_1}}\} \subset \F^{d_1}$ be any non-$r$-antidistinguishable ensemble with max overlap $c$. Adjoin $k - r$ mutually orthogonal unit states $B = \{\ket{e_1}, \dots, \ket{e_{k-r}}\}$ orthogonal to $\F^{d_1}$, forming $n$ unit states in $\F^{d_1 + k - r}$ with identical max overlap $c$ and block-diagonal Gram matrix $G_A \oplus I_{k-r}$. Suppose for contradiction that $G_A \oplus I_{k-r} = \sum_{|S|=k} X_S$ with $X_S \succeq 0$ supported on $S^c \times S^c$. For every $S \in \binom{[n]}{k}$, since $|S \cap B| \le k - r$, pigeonhole gives $|S \cap A| \ge r$; choose any $r$-subset $R_S \subseteq S \cap A$. Then the principal submatrix $(X_S)|_{A\times A} \succeq 0$ is supported on $(A \setminus R_S) \times (A \setminus R_S)$, and $\sum_{|S|=k} (X_S)|_{A\times A} = G_A$, contradicting non-$r$-antidistinguishability of $A$. Taking the infimum over $c$ gives \eqref{eq:monotonicity}.
+
+\textbf{(d) Woodbury cross-polytopes and exact $k = 2$ circulant shattering.}
+For any unit vectors $\{v_i\}_{i=1}^n \subset \C^D$ lifted to $\ket{\psi_i} = a\ket{0} + b\ket{v_i} \in \C^{D+1}$ ($a^2 + b^2 = 1$) and $Z = \diag(\lambda, -t I_D)$ ($\Tr(Z) = \lambda - D t > 0$), taking the Schur complement of $t I_D + b^2 V_S V_S^\dagger \succ 0$ in $P_S - Z$ and applying the Woodbury identity $V_S^\dagger(t I_D + b^2 V_S V_S^\dagger)^{-1} V_S = (t I_k + b^2 G_S)^{-1} G_S$ yields
+\[
+  P_S - Z \succ 0 \iff \lambda \;<\; k a^2 - a^2 b^2 \mathbf{1}_k^\top (t I_k + b^2 G_S)^{-1} G_S \mathbf{1}_k \;=\; a^2 t\,\mathbf{1}_k^\top (t I_k + b^2 G_S)^{-1} \mathbf{1}_k.
+\]
+For the real cross-polytope $\{\pm e_1, \dots, \pm e_D\} \subset \R^D$ ($n = 2D$, $1 \le k \le D$), any $k$-tuple $S$ splits into antipodal pairs (whose sum cancels, giving block eigenvalue $t > 0$) and mutually orthogonal singletons (where $G_S$ has block $I_r$), with minimum achieved at $k$ mutually orthogonal vectors ($G_S = I_k$), giving $\lambda < \frac{k a^2 t}{t + b^2}$. This is compatible with $\lambda > D t$ as $t \downarrow 0^+$ whenever $k a^2 > D b^2 \iff a^2 > \frac{D}{D + k}$. Since the maximum pairwise overlap is $a^2$ (realized on orthogonal pairs), letting $a^2 \downarrow \frac{D}{D + k}$ proves $\copt^{\R}(2D, k) \le \frac{D}{D + k}$. For $k = 2$ and $D \ge 4$, $\frac{D}{D + 2} < \frac{2D - 3}{2D - 1}$ because $(2D - 3)(D + 2) - D(2D - 1) = 2D - 6 > 0$.
+
+For the $k = 2$ circulants in $\C^3$, write $\ket{\psi_j} = \sqrt{a^2}\ket{0} + \sqrt{b^2}\omega^j\ket{1} + \sqrt{c^2}\omega^{f_2 j}\ket{2}$ ($a^2 + b^2 + c^2 = 1$, $\omega = e^{2\pi i/n}$). For any pair $S = \{j, j + d\}$ ($1 \le d \le n - 1$), $W_S$ is $1$-dimensional, spanned by the conjugate cross product $w_d := \overline{\ket{\psi_j} \times \ket{\psi_{j+d}}}$ whose squared coordinate moduli depend only on $d$:
+\[
+  |w_{d,0}|^2 = b^2 c^2|\omega^d - \omega^{f_2 d}|^2,\quad
+  |w_{d,1}|^2 = a^2 c^2|1 - \omega^{f_2 d}|^2,\quad
+  |w_{d,2}|^2 = a^2 b^2|1 - \omega^d|^2.
+\]
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{$n = 5$, $f_2 = 2$:} Take $Z = \diag(-t, 0, 1)$ ($\Tr(Z) = 1 - t > 0$). Since $|\omega^d - \omega^{2d}| = |1 - \omega^d| > 0$ for all $d \in \{1, 2, 3, 4\}$, we have
+  \[
+    \bra{w_d} Z \ket{w_d} \;=\; b^2|1 - \omega^d|^2(a^2 - t c^2) \;<\; 0 \qquad (\forall\, d \in \{1, 2, 3, 4\})
+  \]
+  whenever $a^2 < c^2$ and $t \in (a^2/c^2, 1)$. Choosing $b^2 = \frac{1}{5}$, $a^2 = \frac{2}{5} - \varepsilon$, $c^2 = \frac{2}{5} + \varepsilon$ ($\varepsilon \downarrow 0^+$) gives limiting overlaps $|\frac{4}{5}\cos\frac{2\pi}{5} + \frac{1}{5}| = |\frac{4}{5}\cdot\frac{\sqrt{5}-1}{4} + \frac{1}{5}| = \frac{1}{\sqrt{5}}$ ($d = 1, 4$) and $|\frac{4}{5}\cos\frac{4\pi}{5} + \frac{1}{5}| = |-\frac{\sqrt{5}+1}{5} + \frac{1}{5}| = \frac{1}{\sqrt{5}}$ ($d = 2, 3$), proving $\copt^{\C}(5, 2) \le \frac{1}{\sqrt{5}}$.
+  \item \emph{$n = 6$, $f_2 = 3$ ($\omega = e^{i\pi/3}$, $\omega^{3j} = (-1)^j$):} Take $a^2 = c^2 = \frac{1}{4} - \varepsilon$, $b^2 = \frac{1}{2} + 2\varepsilon$, and $Z = \diag(-t, 1, -t)$ ($\Tr(Z) = 1 - 2t > 0$). Direct evaluation gives $|w_{d,0}|^2 + |w_{d,2}|^2 = 4 a^2 b^2$ and $|w_{d,1}|^2 = 4 a^4$ for $d \in \{1, 3, 5\}$, while $|w_{d,1}|^2 = 0$ and $|w_{d,0}|^2 + |w_{d,2}|^2 = 6 a^2 b^2$ for $d \in \{2, 4\}$. Hence $\bra{w_d}Z\ket{w_d} < 0$ for all $d \in \{1,\dots,5\}$ whenever $t \in (a^2/b^2, \frac{1}{2})$. Letting $\varepsilon \downarrow 0^+$ sends all pairwise overlaps to $|\frac{1}{2}e^{i\pi/3}| = |\frac{1}{2} + \frac{1}{2}e^{2i\pi/3}| = |-\frac{1}{2}| = \frac{1}{2}$, proving $\copt^{\C}(6, 2) \le \frac{1}{2}$.
+\end{itemize}
+\end{proof}
+
+\section{Proof of Theorems~\texorpdfstring{\ref{thm:grassmann}}{3} and~\texorpdfstring{\ref{thm:phase}}{4}: Full-Spark Grassmannian Collapse and the Complete \texorpdfstring{$(n, k)$}{(n, k)} Phase Transition}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Explicit full-spark Grassmannian frame collapses (Theorem~\ref{thm:grassmann}) versus the real equiangular cone $c_{\mathrm{eq}}(n, k) = \frac{n-k-1}{n-1}$, including pure-integer algebraic minor certifications (\texttt{C07--C10}).}
+  \label{tab:grassmann-collapses}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Full-Spark Frame Family & Space & $(n, k)$ & Certified Overlap & Equiangular $c_{\mathrm{eq}}$ & Exact Minor Check \\
+    \midrule
+    Icosahedron $\mathrm{ETF}(6, 3)$ & $\R^3$ & $(6, 3)$ & $1/\sqrt{5}$ ($0.4472$) & $2/5$ ($0.4000$) & $20/20$ in $\Z[\sqrt{5}]$ \\
+    Hesse $\mathrm{SIC}(9, 3)$ (Zariski pert.) & $\C^3$ & $(9, 3)$ & $\mathbf{1/2}$ ($0.5000$) & $5/8$ ($0.6250$) & $36/36$ pairs in $\Z[\omega]$ \\
+    Complex Paley $\mathrm{ETF}(12, 6)$ & $\C^6$ & $(12, 6)$ & $\mathbf{1/\sqrt{11}}$ ($0.3015$) & $5/11$ ($0.4545$) & $924/924$ in $\Z[\sqrt{11}, i]$ \\
+    Real Paley $\mathrm{ETF}(14, 7)$ & $\R^7$ & $(14, 7)$ & $\mathbf{1/\sqrt{13}}$ ($0.2774$) & $6/13$ ($0.4615$) & $3{,}432/3{,}432$ in $\Z[\sqrt{13}]$ \\
+    Complete MUBs ($k = p^r$) & $\C^k$ & $(k^2+k, k)$ & $\mathbf{1/\sqrt{k}} \to 0$ & $1 - \frac{1}{k+1} \to 1$ & Zariski density \\
+    SIC-POVMs / Zauner ETFs & $\C^k$ & $(k^2, k)$ & $\mathbf{1/\sqrt{k+1}} \to 0$ & $1 - \frac{k}{k^2-1} \to 1$ & Zariski density \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:grassmann}]
+\textbf{(a) Full-spark collapse.} If $\{\ket{v_i}\}_{i=1}^n \subset \F^k$ has full spark ($\det(V_S) \neq 0$ for every $S \in \binom{[n]}{k}$), then $\operatorname{span}\{\ket{v_i} : i \in S\} = \F^k$ and $W_S = \{0\}$ for every $S$. Setting $Z := I_k$ gives $\Tr(Z) = k > 0$ and $\Pi_{W_S} Z \Pi_{W_S} = 0 \preceq 0$ for all $S$, so Theorem~\ref{thm:cauchy-binet}(a)(iii) certifies non-$k$-antidistinguishability. Because the complement of full-spark $k\times n$ matrices is the zero locus of the nonzero polynomial $\prod_{|S|=k} \det(V_S)$, full-spark frames are dense in $(\F^k)^n$: any unit-vector frame $\{v_i\}_{i=1}^n \subset \F^k$ with max overlap $c$ can be perturbed by arbitrarily small $\varepsilon > 0$ and renormalized to a full-spark frame with max overlap $\le c + O(\varepsilon)$. Taking $\varepsilon \downarrow 0^+$ and the infimum over all frames proves \eqref{eq:grass-collapse}.
+
+\textbf{(b) Exact zero-Gamma $\mathrm{Beta}(1, k-1)$ tube bound.} Let $k \ge 2$ and let $w \sim \mathrm{Unif}(S^{2k-1})$ be uniformly distributed on the unit sphere of $\C^k$. By rotational invariance, for any fixed unit vector $v \in S^{2k-1}$, the distribution of $|\braket{v}{w}|^2$ equals that of $|w_1|^2$, where $w = g / \|g\|_2$ for $g = (g_1, \dots, g_k)$ with i.i.d.\ standard complex Gaussians $g_j \sim \mathcal{CN}(0, 1)$. Since $E_j := |g_j|^2 \stackrel{\mathrm{iid}}{\sim} \mathrm{Exp}(1)$, $E_1 / (E_1 + \dots + E_k) \sim \mathrm{Beta}(1, k - 1)$ has probability density $(k - 1)(1 - u)^{k-2}$ on $[0, 1]$, giving the exact survival probability (with zero Gamma functions or approximations)
+\[
+  \mu_{S^{2k-1}}\bigl(T(v, \rho)\bigr) \;:=\; \mathbb{P}_{w \sim \mathrm{Unif}(S^{2k-1})}\bigl(|\braket{v}{w}| \ge \rho\bigr) \;=\; \int_{\rho^2}^1 (k - 1)(1 - u)^{k-2}\,du \;=\; (1 - \rho^2)^{k - 1}
+\]
+for every $\rho \in [0, 1)$. Choose a maximal subset $\{v_1, \dots, v_N\} \subset S^{2k-1}$ satisfying $|\braket{v_i}{v_j}| < \rho$ for all $i \neq j$. By maximality, the projective tubes $T(v_i, \rho)$ cover $S^{2k-1}$, so union bound yields $1 \le N(1 - \rho^2)^{k-1}$, i.e., $N \ge (1 - \rho^2)^{-(k-1)}$. Setting $\rho := \sqrt{1 - n^{-1/(k-1)}}$ gives $N \ge n$. Selecting $n$ vectors and applying part~(a) yields $\copt^{\C}(n, k) \le \sqrt{1 - n^{-1/(k-1)}}$, and the elementary inequality $1 - e^{-x} \le x$ ($x = \frac{\ln n}{k-1}$) gives $\sqrt{1 - n^{-1/(k-1)}} \le \sqrt{\frac{\ln n}{k-1}}$.
+
+Over $\R^k$ ($S^{k-1}$), the union of the two antipodal spherical caps $\{w \in S^{k-1} : |\braket{v}{w}| \ge \rho\}$ has normalized measure at most $2 \cdot \frac{1}{2}(1 - \rho^2)^{(k-1)/2} = (1 - \rho^2)^{(k-1)/2}$ (by the 3-line spherical-cap bound \cite{Chabauty1953,Shannon1959,Wyner1965,Eriksson2026Asymp}), so the same maximal greedy argument yields $N \ge (1 - \rho^2)^{-(k-1)/2}$ and hence $\copt^{\R}(n, k) \le \sqrt{1 - n^{-2/(k-1)}}$.
+
+\textbf{(c) Explicit full-spark ETFs and infinite separation.} For a conference matrix $C_n$ of order $n = 2k$ ($C_{ii} = 0$, $C_{ij} = \pm 1$ for $i \neq j$), if $C_n^\top = C_n$ and $C_n^2 = (n-1)I_n$ (e.g., Paley $q = 5, 13$), then $G_n = I_n + \frac{1}{\sqrt{n-1}} C_n$ satisfies $G_n^2 = 2 G_n$, hence is real PSD of exact rank $k = n/2$ with off-diagonal modulus $\frac{1}{\sqrt{n-1}}$. Similarly, if $C_n^\top = -C_n$ and $C_n^2 = -(n-1)I_n$ (e.g., Paley $q = 11$), then $G_n = I_n + \frac{i}{\sqrt{n-1}} C_n$ is Hermitian PSD of exact rank $k = n/2$ with off-diagonal modulus $\frac{1}{\sqrt{n-1}}$. In either case, the frame is full spark if and only if $\det(\sqrt{n-1}\,I_k + (C_n)_{S,S}) \neq 0$ (resp.\ $\det(\sqrt{n-1}\,I_k + i(C_n)_{S,S}) \neq 0$) for all $\binom{n}{k}$ subsets $S$, which we certify exhaustively via pure-integer Newton identities in $\Z[\sqrt{5}]$ ($20$ minors), $\Z[\sqrt{11}, i]$ ($924$ minors), and $\Z[\sqrt{13}]$ ($3{,}432$ minors) (\texttt{C07--C09}). Hesse $\mathrm{SIC}(9, 3)$ in $\C^3$ has exact overlap $\frac{1}{2}$ in $\Z[\omega]$ (\texttt{C10}), and complete MUBs in $\C^k$ ($n = k(k+1)$, overlap $1/\sqrt{k}$) and SIC-POVMs ($n = k^2$, overlap $1/\sqrt{k+1}$ \cite{Zauner1999}) give infinite separation via part~(a).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+\textbf{(a) Subcritical regime.} For fixed $k \ge 1$, Theorem~\ref{thm:cauchy-binet}(c)(ii) yields $\liminf_{n\to\infty}\copt(n, k) \ge \frac{1}{k + 1}$, since $\frac{n - k - 1}{(k+1)(n-1)} \to \frac{1}{k + 1}$ as $n \to \infty$. Conversely, Theorem~\ref{thm:exact-laws}(c) with $r = 1$ and Theorem~1(a) of \cite{Eriksson2026Complex} give
+\[
+  \copt(n, k) \;\le\; \copt(n - k + 1, 1) \;\le\; 1 - \frac{0.206833}{\ln(n - k + 1)}\bigl(1 - o(1)\bigr) \;=\; 1 - \frac{0.206833}{\ln n}\bigl(1 - o(1)\bigr).
+\]
+
+\textbf{(b) Critical curve.} Along $k(n) - 1 = \gamma\ln n + O(1)$, we have $n^{-\frac{1}{k(n) - 1}} = \exp\bigl(-\frac{\ln n}{\gamma\ln n + O(1)}\bigr) \to e^{-1/\gamma}$, so Theorem~\ref{thm:grassmann}(b) yields \eqref{eq:crit-gamma}.
+
+\textbf{(c) Supercritical collapse.} Combining \eqref{eq:linear-lower} and \eqref{eq:beta-tube} yields the two-sided bracket as $k(n)/\ln n \to \infty$. For the logarithm-free finite bound at $n = 2^m$, $k = 1 + m t$ ($m, t \ge 1$), Bernoulli's inequality $(1 + \frac{1}{t})^t \ge 2$ (Lean Theorem~29) implies $n^{-\frac{1}{k-1}} = 2^{-1/t} \ge \frac{t}{t + 1}$, whence $1 - n^{-\frac{1}{k-1}} \le \frac{1}{t + 1}$ and $\copt(2^m, 1 + m t) \le \frac{1}{\sqrt{t + 1}}$.
+\end{proof}
+
+\section{Formal Verification in Lean~4.36.0 and AST-Pure Exact-\texorpdfstring{$\Q$}{Q} Certificates}
+
+Following the strict verification-boundary standard of \cite{Eriksson2026Asymp,Eriksson2026Complex}, we separate analytic arguments from machine-verified algebraic and rational certificates:
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+  \item \textbf{Purely Analytic Steps (Sections~2--4):} Hahn--Banach separation for the closed cone $\mathcal{K}_k$, exterior-power Cauchy--Binet expansion, coercivity of the convex hypersimplex potential $\Phi(y)$ on $H_0$ and the $R \to \infty$ boundary limit, Zariski density of full-spark frames, and the Gaussian $\mathrm{Beta}(1, k-1)$ survival integral on $S^{2k-1}$.
+  \item \textbf{Standalone Zero-Import Lean~4.36.0 Kernel:} The standalone file in the companion repository (\texttt{lean/QuantumKAntidistinguishability.lean}) compiles cleanly under {\small\texttt{lean -DwarningAsError=true}} (\texttt{EXIT 0}), mechanizing \textbf{30 constructive theorems} (\texttt{0 sorry}, \texttt{0 Classical.choice}, audited via \texttt{\#print axioms}). Substantive universal proofs include the cleared equiangular dual Schur equivalence and primal binomial ratio (Theorems~1--3), the $k = n - 2$ PSD criterion and exact bound matching (Theorems~4--5), orthogonal-addition pigeonhole and Gershgorin thresholds (Theorems~6--8), full list-induction proofs of the 3-line fourth-moment purity theorem $p_0^2 + \sum_j x_j^4 > \frac{1}{2}$ across arbitrary dimension (Theorems~9--12), all-length list-induction proofs of the hypersimplex Euler identities $\sum_j a_j e_k(a_{\setminus j}) = (k+1)e_{k+1}(a)$ for $k = 1, 2, 3$ and the boundary limit identity (Theorems~13--17), Woodbury cross-polytope dominance for all $D \ge 4$ and exact $\Z_5, \Z_6$ circulant shatterings (Theorems~18--22), full-spark trace barriers and Paley ETF checks (Theorems~23--26), universal all-$k \ge 3$ SIC-POVM and MUB dominance over the equiangular cone (Theorems~27--28), universal Bernoulli induction $2 t^t \le (t+1)^t$ for all $t \ge 1$ (Theorem~29), and the $\gamma = 1$ critical bracket plus universal Titu purity inequality (Theorem~30).
+  \item \textbf{AST-Pure Exact-$\Q$ Verifier (\texttt{C01--C16}) and 78 Adversarial \texttt{pytest} Checks:} Audited by its own AST walker (\texttt{C16}: zero float literals, zero \texttt{float()}, zero \texttt{/} or \texttt{**}, zero \texttt{math}/\texttt{numpy}/\texttt{scipy} imports, zero \texttt{limit\_denominator}), {\footnotesize\texttt{verify\_k\_antidistinguishability.py}} verifies the basis-free Cauchy--Binet identity for $k = 1, 2$ and exact tight-frame POVMs (\texttt{C02}), exact complex $2\times 2$ Gram decompositions at $k = n - 2$ (\texttt{C04}), exhaustive $\mathrm{LDL}^\top$ positivity on all $49$ cross-polytope $k$-tuples (\texttt{C06}), exhaustive pure-integer Newton-identity full-spark certification of all $20$ minors of Icosahedron $\mathrm{ETF}(6,3)$ in $\Z[\sqrt{5}]$ (\texttt{C07}), all $924$ minors of complex Paley $\mathrm{ETF}(12,6)$ in $\Z[\sqrt{11},i]$ (\texttt{C08}), and all $3{,}432$ minors of real Paley $\mathrm{ETF}(14,7)$ in $\Z[\sqrt{13}]$ (\texttt{C09}), Hesse $\mathrm{SIC}(9,3)$ in $\Z[\omega]$ (\texttt{C10}), exact $\Z_5$ and $\Z_6$ circulant shatterings (\texttt{C11}), and the hypersimplex Euler and boundary identities (\texttt{C15}).
+\end{enumerate}
+
+\section{Open Problems}
+
+\begin{openproblem}[The Master R\'enyi-2 Purity Conjecture for $k$-Antidistinguishability]
+Theorem~\ref{thm:cauchy-binet}(c)(iii) proves via a 3-line fourth-moment identity that $\Tr(\rho^2) \le \frac{1}{2}$ implies $1$-antidistinguishability, strictly strengthening $\lambda_{\max}(\rho) \le \frac{1}{2}$. Extensive adversarial numerical optimization across $(n, k)$ ($4 \le n \le 8$, $2 \le k \le 4$) found zero counterexamples to the general purity threshold
+\[
+  \Tr(\rho^2) \;\le\; \frac{1}{k + 1} \quad\Bigl(\Longleftrightarrow\; \Tr(G^2) \;\le\; \frac{n^2}{k + 1}\Bigr) \;\Longrightarrow\; \{\ket{\psi_i}\}_{i=1}^n \text{ is } k\text{-antidistinguishable}.
+\]
+Does this hold for all $n > k \ge 2$? An affirmative answer would immediately imply the sharp Welch-matching universal threshold $\copt(n, k) \ge \sqrt{\frac{n - k - 1}{(k + 1)(n - 1)}}$, tightening \eqref{eq:linear-lower} quadratically and matching SIC-POVMs at $n = k^2$ to leading constant $1$.
+\end{openproblem}
+
+\begin{openproblem}[Exact Subcritical Convergence $\lim_{n\to\infty}\copt(n, k) = 1$ for Fixed $k \ge 2$]
+Theorem~\ref{thm:phase}(a) confines $\liminf_{n\to\infty}\copt(n, k) \in [\frac{1}{k+1}, 1]$ for every fixed $k \ge 2$, while Theorem~\ref{thm:phase}(b) shows strict detachment below $1$ at $k \asymp \ln n$. Does $\lim_{n\to\infty}\copt(n, k) = 1$ hold unconditionally for every fixed $k \ge 2$ with exact two-sided scaling $1 - \copt(n, k) = \Theta(k / \ln n)$?
+\end{openproblem}
+
+\begin{openproblem}[Exact Small-$(n, k)$ Thresholds for $k = 2$]
+Theorem~\ref{thm:exact-laws} proves $\copt^{\C}(4, 2) = \frac{1}{3}$ exactly and establishes $\copt^{\C}(5, 2) \le \frac{1}{\sqrt{5}}$ and $\copt^{\C}(6, 2) \le \frac{1}{2}$ via weighted circulants. Are $\frac{1}{\sqrt{5}}$ and $\frac{1}{2}$ the exact values of $\copt^{\C}(5, 2)$ and $\copt^{\C}(6, 2)$, and does $\copt^{\R}(5, 2)$ strictly exceed $\copt^{\C}(5, 2)$?
+\end{openproblem}
+
+{\raggedright
+\begin{thebibliography}{12}
+\bibitem{Chabauty1953}
+C.~Chabauty,
+\emph{R\'esultats sur l'empilement de calottes \'egales sur une p\'erisph\`ere de $\R^n$ et correction \`a un travail ant\'erieur},
+Comptes Rendus de l'Acad\'emie des Sciences \textbf{236}, 1462--1464 (1953).
+
+\bibitem{Shannon1959}
+C.~E.~Shannon,
+\emph{Probability of error for optimal codes in a Gaussian channel},
+Bell System Technical Journal \textbf{38}, 611--656 (1959).
+
+\bibitem{Wyner1965}
+A.~D.~Wyner,
+\emph{Capabilities of bounded discrepancy decoding},
+Bell System Technical Journal \textbf{44}, 1061--1122 (1965).
+
+\bibitem{Zauner1999}
+G.~Zauner,
+\emph{Quantendesigns---Grundz\"uge einer nichtkommutativen Designtheorie},
+Ph.D.\ thesis, University of Vienna (1999); English translation in Int.\ J.\ Quantum Inf.\ \textbf{9}, 445--507 (2011).
+
+\bibitem{CFS02}
+C.~M.~Caves, C.~A.~Fuchs, and R.~Schack,
+\emph{Conditions for compatibility of quantum-state assignments},
+Physical Review A \textbf{66}, 062111 (2002).
+
+\bibitem{PBR12}
+M.~F.~Pusey, J.~Barrett, and T.~Rudolph,
+\emph{On the reality of the quantum state},
+Nature Physics \textbf{8}, 475--478 (2012).
+
+\bibitem{BJOP14}
+S.~Bandyopadhyay, R.~Jain, J.~Oppenheim, and C.~Perry,
+\emph{Conclusive exclusion of quantum states},
+Physical Review A \textbf{89}, 022336 (2014).
+
+\bibitem{Heinosaari2018}
+T.~Heinosaari and O.~Kerppo,
+\emph{Antidistinguishability of pure quantum states},
+Journal of Physics A: Mathematical and Theoretical \textbf{51}, 365303 (2018).
+
+\bibitem{Johnston2025}
+N.~Johnston, V.~Russo, and J.~Sikora,
+\emph{Tight bounds for antidistinguishability and circulant sets of pure quantum states},
+Quantum \textbf{9}, 1622 (2025).
+
+\bibitem{Eriksson2026JRS}
+L.~Eriksson,
+\emph{Complete classification of the Johnston--Russo--Sikora antidistinguishability bound ($n \ge 6$), shattering of the $1/\sqrt{2}$ asymptotic barrier, and exact circulant upper bounds},
+AIRR Science Preprint \texttt{ARR-2026-114NRFWAHG9A49HZ} (2026).
+
+\bibitem{Eriksson2026Asymp}
+L.~Eriksson,
+\emph{Exact two-sided $\Theta(1/\ln n)$ asymptotic law and unconditional convergence $\lim \copt(n) = 1$ for quantum state antidistinguishability},
+AIRR Science Preprint \texttt{ARR-2026-417E7GZQZC82YSPM} (2026).
+
+\bibitem{Eriksson2026Complex}
+L.~Eriksson,
+\emph{Complex spherical-code lifting, exact real-vs.-complex quadratic separation, and the fixed-dimension phase transition for quantum state antidistinguishability},
+AIRR Science Preprint \texttt{ARR-2026-2MT65J6ERH8PWV8Q} (2026).
+\end{thebibliography}
+}
+
+\end{document}
