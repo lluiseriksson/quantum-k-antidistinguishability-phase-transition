@@ -132,11 +132,11 @@ def make_fig2():
     ax1.plot(ks, eq_paley, color="#a0aec0", lw=1.5, ls=":",
              label=r"Equiangular cone at $n = 2k$: $\frac{k-1}{2k-1} \to \frac{1}{2}$")
     ax1.plot(ks, c_mub, color="#dd6b20", lw=2.0, ls="-.",
-             label=r"Full-spark MUBs ($n = k(k+1)$): $1/\sqrt{k} \to 0$")
+             label=r"Zariski-pert. MUBs ($n = k(k+1)$): $1/\sqrt{k} \to 0$")
     ax1.plot(ks, c_sic, color="#c53030", lw=2.3,
-             label=r"Full-spark SIC-POVMs ($n = k^2$): $1/\sqrt{k+1} \to 0$")
+             label=r"SIC-POVMs (Zauner, $n = k^2$): $1/\sqrt{k+1} \to 0$")
     ax1.plot(ks, c_paley, color="#2b6cb0", lw=2.0,
-             label=r"Full-spark Paley ETFs ($n = 2k$): $1/\sqrt{2k-1} \to 0$")
+             label=r"Paley ETFs ($n = 2k$): $1/\sqrt{2k-1} \to 0$")
 
     # Certified exact points
     pts = [
@@ -154,7 +154,7 @@ def make_fig2():
     ax1.set_ylim(0.05, 1.05)
     ax1.set_xlabel(r"Excluded state count $k$")
     ax1.set_ylabel(r"Upper bound on $c_{\mathrm{opt}}(n, k)$")
-    ax1.set_title(r"(a) Infinite Separation: Full-Spark ETFs vs. Cones")
+    ax1.set_title(r"(a) Infinite Separation: Grassmannian Frames vs. Cones")
     ax1.legend(loc="center right", frameon=True, framealpha=0.94, fontsize=7.2)
 
     # Panel (b): Exact k = 2 landscape (n = 4 .. 14)
@@ -171,8 +171,8 @@ def make_fig2():
                 label=r"Exact $c_{\mathrm{opt}}(4, 2) = 1/3$ (Theorem 2(a))")
     ax2.scatter([5, 6], [1.0 / math.sqrt(5.0), 0.5], color="#c53030", edgecolor="white", s=78, zorder=9, marker="D",
                 label=r"$\mathbb{Z}_5, \mathbb{Z}_6$ shattering: $1/\sqrt{5},\; 1/2$")
-    ax2.scatter([8, 12], [2.0 / 3.0, 0.72111], color="#dd6b20", edgecolor="white", s=70, zorder=9, marker="P",
-                label=r"Woodbury cross-polytopes ($n = 8, 12$)")
+    ax2.scatter([8, 12], [2.0 / 3.0, 6.0 / 8.0], color="#dd6b20", edgecolor="white", s=70, zorder=9, marker="P",
+                label=r"Woodbury cross-polytopes ($n = 8, 12$: $2/3,\; 3/4$)")
 
     ax2.annotate(r"$n=5$: $1/\sqrt{5} < 1/2$", xy=(5, 1.0 / math.sqrt(5.0)), xytext=(5.6, 0.34),
                  arrowprops=dict(arrowstyle="->", color="#9b2c2c", lw=1.0),

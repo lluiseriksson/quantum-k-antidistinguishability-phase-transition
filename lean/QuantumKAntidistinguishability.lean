@@ -223,32 +223,41 @@ theorem thm11_cross_sq_le_sq_of_cross (xs : List Int) (h : AllNonneg xs) :
     rw [add_sq_int (x * listSum r) (listCrossSum r)]
     omega
 
-/-- Theorem 12: Complete 3-line purity lower bound for arbitrary dimension d (cleared by S > 0):
-    If AllNonneg xs, p0 + S_2 = S, and S_1^2 < p0 * S (with 0 <= S_2 <= p0), then
-    2 * (p0^2 + S_4) > S^2 (i.e. Tr(rho^2) > 1/2)! -/
+private theorem sq_lt_sq_of_nonneg (a b : Int) (ha : 0 ≤ a) (hab : a < b) : a * a < b * b := by
+  have hdiff : b * b - a * a = (b - a) * (b + a) := by
+    rw [Int.mul_add, Int.sub_mul, Int.sub_mul, Int.mul_comm b a]
+    omega
+  have hpos : 0 < (b - a) * (b + a) := Int.mul_pos (by omega) (by omega)
+  omega
+
+/-- Theorem 12: Complete 3-line strict purity lower bound for arbitrary dimension d:
+    With scaled coordinates x_j = M*sqrt(p_j) >= 0 (AllNonneg xs), P_0 = M^2*p_0, S = M^2 = P_0 + S_2,
+    the homogeneous hypothesis (sum x_j)^2 < P_0 unconditionally forces the strict inequality
+    S^2 < 2 * (P_0^2 + S_4), i.e., p_0^2 + sum_j x_j^4 > 1/2 (Tr(rho^2) > 1/2) for EVERY list! -/
 theorem thm12_three_line_purity_bound_all_d (p0 S : Int) (xs : List Int)
     (hnn : AllNonneg xs)
     (hsum : p0 + listSqSum xs = S)
-    (_hS1 : listSum xs * listSum xs < p0 * S)
-    (_hS2_le_S1 : listSqSum xs ≤ listSum xs * listSum xs)
-    (_hp0_ge : listSqSum xs ≤ p0) :
-    let S2 := listSqSum xs
-    let C := listCrossSum xs
-    (2 * C) * (2 * C) ≤ (p0 - S2) * (p0 - S2) →
-    S * S ≤ 2 * (p0 * p0 + listFourthSum xs) := by
-  intro S2 C hC
+    (hS1 : listSum xs * listSum xs < p0) :
+    S * S < 2 * (p0 * p0 + listFourthSum xs) := by
   have h1 := thm09_three_line_S4_list_identity xs
-  have h2 := thm11_cross_sq_le_sq_of_cross xs hnn
-  have h4C : (2 * C) * (2 * C) = 4 * (C * C) := by
-    have e : (2 * C) * (2 * C) = (2 * 2) * (C * C) := by ac_rfl
+  have h2 := thm10_square_of_sum_list_identity xs
+  have h3 := thm11_cross_sq_le_sq_of_cross xs hnn
+  have hC_nn : 0 ≤ listCrossSum xs := listCrossSum_nonneg xs hnn
+  have hlt : 2 * listCrossSum xs < p0 - listSqSum xs := by omega
+  have hsq_lt := sq_lt_sq_of_nonneg (2 * listCrossSum xs) (p0 - listSqSum xs) (by omega) hlt
+  have h4C : (2 * listCrossSum xs) * (2 * listCrossSum xs) =
+      4 * (listCrossSum xs * listCrossSum xs) := by
+    have e : (2 * listCrossSum xs) * (2 * listCrossSum xs) =
+        (2 * 2) * (listCrossSum xs * listCrossSum xs) := by ac_rfl
     rw [e]; rfl
-  -- Exact identity: 2 * p0^2 + 2 * S2^2 - (p0 - S2)^2 = (p0 + S2)^2 = S^2!
-  have hid : (p0 + S2) * (p0 + S2) + (p0 - S2) * (p0 - S2) = 2 * (p0 * p0 + S2 * S2) := by
-    rw [add_sq_int p0 S2, Int.sub_mul, Int.mul_sub, Int.mul_sub]
-    have c : S2 * p0 = p0 * S2 := Int.mul_comm S2 p0
+  -- Exact identity: (p0 + S2)^2 + (p0 - S2)^2 = 2 * (p0^2 + S2^2)
+  have hid : (p0 + listSqSum xs) * (p0 + listSqSum xs) +
+      (p0 - listSqSum xs) * (p0 - listSqSum xs) =
+      2 * (p0 * p0 + listSqSum xs * listSqSum xs) := by
+    rw [add_sq_int p0 (listSqSum xs), Int.sub_mul, Int.mul_sub, Int.mul_sub]
+    have c : listSqSum xs * p0 = p0 * listSqSum xs := Int.mul_comm _ _
     rw [c]; omega
-  have hSS : S * S = (p0 + S2) * (p0 + S2) := by rw [← hsum]
-  dsimp only [S2, C] at hC h4C hid hSS
+  have hSS : S * S = (p0 + listSqSum xs) * (p0 + listSqSum xs) := by rw [← hsum]
   omega
 
 /-! ## Section 3: Hypersimplex Elementary Symmetric Polynomial Identities (All-Length Lists) -/

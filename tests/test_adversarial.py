@@ -134,15 +134,14 @@ class TestAdversarialFalsification:
         elif D == 3:
             assert abs(c_cp - c_eq) < 1e-12
 
-    @pytest.mark.parametrize("d,k", [(3, 1), (4, 1), (4, 2), (5, 2), (5, 3), (6, 3)])
+    @pytest.mark.parametrize("d,k", [(3, 1), (4, 1), (5, 2), (6, 2), (6, 3), (7, 3)])
     def test_hypersimplex_potential_strict_coercivity(self, d, k):
-        """Verify recession function max_{|T|=k+1} sum_{j in T} v_j - (k+1) sum mu_j v_j > 0 for interior mu."""
+        """Verify recession function max_{|T|=k+1} sum_{j in T} v_j - (k+1) sum mu_j v_j > 0 for interior mu (d >= k + 2)."""
         import random
         rng = random.Random(100 * d + k)
-        # Uniform interior mu = 1/d < 1/(k+1) since d >= k + 2 (or perturbed interior)
-        if d <= k + 1:
-            return
+        assert d >= k + 2
         mu = [1.0 / d] * d
+        checked = 0
         for _ in range(30):
             v = [rng.uniform(-1, 1) for _ in range(d)]
             mean_v = sum(v) / d
@@ -152,6 +151,8 @@ class TestAdversarialFalsification:
             top_sum = sum(sorted(v, reverse=True)[: k + 1])
             lin = (k + 1) * sum(m * x for m, x in zip(mu, v))
             assert top_sum - lin > 1e-9
+            checked += 1
+        assert checked >= 25
 
     def test_three_line_S4_purity_adversarial_stress(self):
         """Adversarial stress test of p0^2 + sum x_j^4 > 1/2 whenever sum x_j^2 = 1-p0 and (sum x_j)^2 < p0."""
